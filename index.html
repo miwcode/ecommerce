@@ -223,27 +223,27 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 pb-24 sm:pb-12">
 
         <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
-        <section id="view-home" class="view-section space-y-8 animate-fade">
+        <section id="view-home" class="view-section space-y-6 animate-fade">
             <!-- Hero Banner -->
-            <div class="relative rounded-3xl bg-[#0B0F14] text-white overflow-hidden p-6 sm:p-10 shadow-xl">
-                <div class="relative z-10 max-w-2xl">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-[#D4F53C] mb-4">
-                        <i class="fa-solid fa-fire"></i> MATIC STUFF OFFICIAL STORE
-                    </div>
-                    <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-none mb-3">
-                        VELOCITY <span class="text-[#D4F53C]">MATIC.</span>
+            <div class="relative rounded-3xl bg-gradient-to-br from-[#0B0F14] via-[#0B1A5C] to-[#2F5BFF] text-white p-7 sm:p-11 overflow-hidden shadow-xl">
+                <div class="max-w-xl relative z-10 space-y-3">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4F53C] text-[#0B0F14] text-[10px] font-black uppercase tracking-wider">
+                        <i class="fa-solid fa-bolt"></i> Plug & Play Stainless 304
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl font-black tracking-tight leading-tight">
+                        Upgrade Tarikan & Clean Look Matic Kamu.
                     </h1>
-                    <p class="text-xs sm:text-sm text-slate-300 max-w-lg mb-6 leading-relaxed">
-                        Filter udara jamur & velocity stainless Model U, Model L, Corong, dan Downdraft. Plug & Play Aerox, NMAX, Vario LED, dan Beat FI/eSP.
+                    <p class="text-xs sm:text-sm text-blue-100 leading-relaxed">
+                        Velocity Filter Jamur Model U, Model L, Corong & Downdraft. Free Selang Hawa & Stiker di setiap pembelian.
                     </p>
-                    <div class="flex flex-wrap gap-3">
+                    <div class="pt-2 flex flex-wrap gap-2.5">
                         <button type="button" onclick="openProductDetail('vel-model-u')"
-                                class="px-5 py-3 rounded-full bg-[#D4F53C] text-[#0B0F14] text-xs font-black hover:bg-white transition">
-                            Beli Model U Sekarang
+                                class="px-6 py-3 rounded-full bg-[#D4F53C] text-[#0B0F14] text-xs font-black hover:brightness-95 transition">
+                            Lihat Velocity Model U
                         </button>
                         <button type="button" onclick="switchView('catalog')"
-                                class="px-5 py-3 rounded-full bg-white/10 text-white border border-white/20 text-xs font-extrabold hover:bg-white/20 transition">
-                            Lihat Semua Katalog
+                                class="px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-extrabold transition">
+                            Semua Katalog
                         </button>
                     </div>
                 </div>
@@ -1010,6 +1010,28 @@
                         <input type="url" id="cfg-midtrans-api" placeholder="https://domain-kamu.vercel.app/api/midtrans-token" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-mono text-[11px]">
                     </div>
                 </div>
+
+                <!-- Diagnostic & Cross-Device Sync Helper -->
+                <div class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2 text-[11px] text-amber-950">
+                    <div class="font-black flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-info text-amber-600"></i> Kenapa HP Lain Belum Sinkron?
+                    </div>
+                    <ul class="list-disc pl-4 space-y-1 text-[10px] leading-relaxed">
+                        <li>Pengaturan di form ini tersimpan di browser perangkat ini saja. Untuk <b>semua HP pembeli</b> otomatis sinkron, tempel URL & Anon Key ke <code class="bg-white px-1 rounded font-mono">DEFAULT_INTEGRATION_CONFIG</code> di kode HTML, atau bagikan lewat tombol <b>Salin Link Sinkron</b> di bawah.</li>
+                        <li>Pastikan tabel <code class="bg-white px-1 rounded font-mono">matic_store_state</code> & <code class="bg-white px-1 rounded font-mono">matic_orders</code> sudah dibuat di Supabase SQL Editor.</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <button type="button" onclick="copySupabaseSqlSetup()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-extrabold text-[10px] hover:bg-amber-100 transition">
+                            <i class="fa-solid fa-code mr-1"></i> Salin SQL Tabel Supabase
+                        </button>
+                        <button type="button" onclick="pushAllLocalDataToCloud()" class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 font-extrabold text-[10px] hover:bg-amber-100 transition">
+                            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload Data Lokal ke Cloud
+                        </button>
+                        <button type="button" onclick="copySyncShareLink()" class="px-3 py-1.5 rounded-xl bg-[#0B0F14] text-[#D4F53C] font-extrabold text-[10px] hover:opacity-90 transition">
+                            <i class="fa-solid fa-link mr-1"></i> Salin Link Sinkron Lintas HP
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
@@ -1106,6 +1128,16 @@
 
         function getIntegrationConfig() {
             try {
+                // Cek apakah dibuka lewat Link Sinkron (?sb_url=...&sb_key=...)
+                const params = new URLSearchParams(window.location.search);
+                const urlParam = params.get('sb_url');
+                const keyParam = params.get('sb_key');
+                if (urlParam && keyParam) {
+                    const existing = JSON.parse(localStorage.getItem('matic_cloud_config_v1') || '{}');
+                    const merged = { ...existing, supabaseUrl: urlParam.trim(), supabaseAnonKey: keyParam.trim() };
+                    localStorage.setItem('matic_cloud_config_v1', JSON.stringify(merged));
+                }
+
                 const saved = JSON.parse(localStorage.getItem('matic_cloud_config_v1') || '{}');
                 return {
                     supabaseUrl: saved.supabaseUrl || DEFAULT_INTEGRATION_CONFIG.supabaseUrl,
@@ -1119,6 +1151,7 @@
         }
 
         let supabaseClient = null;
+        let supabaseLastError = '';
         let gatewayCountdownInterval = null;
 
         // ==================== CATALOG DATA & STORAGE ====================
@@ -1243,7 +1276,12 @@
                     key: 'catalog',
                     payload: productsCatalog,
                     updated_at: new Date().toISOString()
-                }).then(() => {}).catch(() => {});
+                }).then(({ error }) => {
+                    if (error) {
+                        supabaseLastError = error.message;
+                        showToast('Gagal sinkron katalog ke Supabase: ' + error.message, 'error');
+                    }
+                });
             }
         }
 
@@ -1277,7 +1315,12 @@
                     key: 'gallery',
                     payload: velocityGalleryPhotos,
                     updated_at: new Date().toISOString()
-                }).then(() => {}).catch(() => {});
+                }).then(({ error }) => {
+                    if (error) {
+                        supabaseLastError = error.message;
+                        showToast('Gagal sinkron galeri ke Supabase: ' + error.message, 'error');
+                    }
+                });
             }
         }
 
@@ -2821,7 +2864,7 @@
                 return;
             }
             if (newPin.length < 4) {
-                showToast('PIN baru minimal 4 karakter!', 'error');
+                showToast('PIN baru minimal 4 digit!', 'error');
                 return;
             }
             if (newPin !== confirmPin) {
@@ -2839,9 +2882,36 @@
                     updated_at: new Date().toISOString()
                 }).then(() => {}).catch(() => {});
             }
-
             closeChangePinModal();
-            showToast('PIN keamanan Admin berhasil diperbarui!', 'success');
+            showToast('PIN keamanan toko berhasil diperbarui!', 'success');
+        }
+
+        function updateNavbarAccountState() {
+            const labelEl = document.getElementById('nav-auth-label');
+            const caretEl = document.getElementById('nav-auth-caret');
+            const iconWrap = document.getElementById('nav-auth-icon-wrap');
+
+            if (state.isSellerLoggedIn) {
+                if (labelEl) labelEl.textContent = 'Admin Toko';
+                if (caretEl) caretEl.classList.remove('hidden');
+                if (iconWrap) iconWrap.innerHTML = '<i class="fa-solid fa-shield-halved"></i>';
+            } else if (state.buyerAccount) {
+                if (labelEl) labelEl.textContent = state.buyerAccount.name.split(' ')[0];
+                if (caretEl) caretEl.classList.remove('hidden');
+                if (iconWrap) iconWrap.innerHTML = '<i class="fa-solid fa-user-check"></i>';
+            } else {
+                if (labelEl) labelEl.textContent = 'Masuk';
+                if (caretEl) caretEl.classList.add('hidden');
+                if (iconWrap) iconWrap.innerHTML = '<i class="fa-solid fa-arrow-right"></i>';
+            }
+        }
+
+        function logoutAccount() {
+            state.buyerAccount = null;
+            state.isSellerLoggedIn = false;
+            toggleAccountDropdown(false);
+            updateNavbarAccountState();
+            showToast('Berhasil keluar dari akun.');
         }
 
         function openCloudConfigModal() {
@@ -2852,9 +2922,16 @@
             document.getElementById('cfg-midtrans-api').value = cfg.midtransSnapApi;
             const badge = document.getElementById('cloud-sync-status-badge');
             if (badge) {
-                badge.textContent = supabaseClient
-                    ? 'Status: Terhubung Real-Time ke Supabase'
-                    : 'Status: Mode Lokal (Masukkan URL & Key Supabase)';
+                if (supabaseLastError) {
+                    badge.textContent = 'Error Supabase: ' + supabaseLastError;
+                    badge.className = 'text-[11px] font-bold text-rose-600';
+                } else if (supabaseClient) {
+                    badge.textContent = 'Status: Terhubung Real-Time ke Supabase ✓';
+                    badge.className = 'text-[11px] font-bold text-emerald-600';
+                } else {
+                    badge.textContent = 'Status: Mode Lokal (Masukkan URL & Key Supabase)';
+                    badge.className = 'text-[11px] font-bold text-slate-500';
+                }
             }
             document.getElementById('cloud-config-modal').classList.remove('hidden');
         }
@@ -2863,7 +2940,7 @@
             document.getElementById('cloud-config-modal').classList.add('hidden');
         }
 
-        function saveCloudConfig(event) {
+        async function saveCloudConfig(event) {
             if (event) event.preventDefault();
             const cfg = {
                 supabaseUrl: document.getElementById('cfg-supabase-url').value.trim(),
@@ -2873,36 +2950,71 @@
             };
             localStorage.setItem('matic_cloud_config_v1', JSON.stringify(cfg));
             closeCloudConfigModal();
-            initSupabaseAndMidtrans();
-            showToast('Konfigurasi Supabase & Midtrans disimpan!', 'success');
+            await initSupabaseAndMidtrans(true);
         }
 
-        function logoutAccount() {
-            state.buyerAccount = null;
-            state.isSellerLoggedIn = false;
-            toggleAccountDropdown(false);
-            updateNavbarAccountState();
-            renderAuthView();
-            showToast('Berhasil keluar dari akun.');
+        function copySupabaseSqlSetup() {
+            const sql = `create table if not exists public.matic_store_state (
+  key text primary key,
+  payload jsonb not null,
+  updated_at timestamptz default now()
+);
+create table if not exists public.matic_orders (
+  id text primary key,
+  data jsonb not null,
+  created_at timestamptz default now()
+);
+alter table public.matic_store_state enable row level security;
+alter table public.matic_orders enable row level security;
+drop policy if exists "Public access state" on public.matic_store_state;
+create policy "Public access state" on public.matic_store_state for all using (true) with check (true);
+drop policy if exists "Public access orders" on public.matic_orders;
+create policy "Public access orders" on public.matic_orders for all using (true) with check (true);
+do $$
+begin
+  alter publication supabase_realtime add table public.matic_store_state;
+exception when duplicate_object then null;
+end $$;
+do $$
+begin
+  alter publication supabase_realtime add table public.matic_orders;
+exception when duplicate_object then null;
+end $$;`;
+            copyTextFallback(sql);
+            showToast('SQL Setup Supabase (Aman Diulang) disalin!', 'success');
         }
 
-        function updateNavbarAccountState() {
-            const btnLabel = document.getElementById('nav-auth-label');
-            const iconWrap = document.getElementById('nav-auth-icon-wrap');
-            const caret = document.getElementById('nav-auth-caret');
-            if (!btnLabel) return;
-            if (state.isSellerLoggedIn) {
-                btnLabel.textContent = 'Admin Toko';
-                if (iconWrap) iconWrap.innerHTML = `<i class="fa-solid fa-store"></i>`;
-                if (caret) caret.classList.remove('hidden');
-            } else if (state.buyerAccount) {
-                btnLabel.textContent = state.buyerAccount.name.split(' ')[0];
-                if (iconWrap) iconWrap.innerHTML = `<i class="fa-solid fa-user-check"></i>`;
-                if (caret) caret.classList.remove('hidden');
+        function copySyncShareLink() {
+            const cfg = getIntegrationConfig();
+            if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+                showToast('Isi & simpan Supabase URL dan Anon Key terlebih dahulu!', 'error');
+                return;
+            }
+            const shareUrl = `${window.location.origin}${window.location.pathname}?sb_url=${encodeURIComponent(cfg.supabaseUrl)}&sb_key=${encodeURIComponent(cfg.supabaseAnonKey)}`;
+            copyTextFallback(shareUrl);
+            showToast('Link Sinkron disalin! Buka link ini di HP lain agar otomatis terhubung.', 'success');
+        }
+
+        async function pushAllLocalDataToCloud() {
+            if (!supabaseClient) {
+                showToast('Hubungkan Supabase terlebih dahulu!', 'error');
+                return;
+            }
+            const { error: e1 } = await supabaseClient.from('matic_store_state').upsert([
+                { key: 'catalog', payload: productsCatalog, updated_at: new Date().toISOString() },
+                { key: 'gallery', payload: velocityGalleryPhotos, updated_at: new Date().toISOString() },
+                { key: 'admin_pin', payload: { pin: getAdminPin() }, updated_at: new Date().toISOString() }
+            ]);
+            const { error: e2 } = await supabaseClient.from('matic_orders').upsert(
+                state.orders.map(o => ({ id: o.id, data: o, created_at: new Date().toISOString() }))
+            );
+            if (e1 || e2) {
+                const msg = (e1 || e2).message;
+                supabaseLastError = msg;
+                showToast('Gagal upload ke Supabase: ' + msg, 'error');
             } else {
-                btnLabel.textContent = 'Masuk';
-                if (iconWrap) iconWrap.innerHTML = `<i class="fa-solid fa-arrow-right"></i>`;
-                if (caret) caret.classList.add('hidden');
+                supabaseLastError = '';
+                showToast('Semua katalog, galeri & pesanan berhasil di-upload ke Supabase!', 'success');
             }
         }
 
@@ -3331,11 +3443,17 @@
                 id: order.id,
                 data: order,
                 created_at: new Date().toISOString()
-            }).then(() => {}).catch(() => {});
+            }).then(({ error }) => {
+                if (error) {
+                    supabaseLastError = error.message;
+                    showToast('Gagal sinkron pesanan ke cloud: ' + error.message, 'error');
+                }
+            });
         }
 
-        async function initSupabaseAndMidtrans() {
+        async function initSupabaseAndMidtrans(notifyUser = false) {
             const cfg = getIntegrationConfig();
+            supabaseLastError = '';
 
             // 1. Set Midtrans Client Key jika sudah diisi
             if (cfg.midtransClientKey) {
@@ -3349,8 +3467,14 @@
                 supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
 
                 // Ambil data katalog, galeri, dan pesanan awal dari Supabase
-                const { data: stateRows } = await supabaseClient.from('matic_store_state').select('*');
-                if (Array.isArray(stateRows)) {
+                const { data: stateRows, error: stateErr } = await supabaseClient.from('matic_store_state').select('*');
+                if (stateErr) {
+                    supabaseLastError = stateErr.message;
+                    if (notifyUser) showToast('Koneksi gagal: ' + stateErr.message, 'error');
+                    return;
+                }
+
+                if (Array.isArray(stateRows) && stateRows.length > 0) {
                     stateRows.forEach(row => {
                         if (row.key === 'catalog' && Array.isArray(row.payload)) {
                             productsCatalog = row.payload;
@@ -3366,19 +3490,24 @@
                             localStorage.setItem('matic_admin_pin_v1', row.payload.pin);
                         }
                     });
+                } else {
+                    // Jika tabel cloud masih kosong, otomatis unggah data lokal awal
+                    await pushAllLocalDataToCloud();
                 }
 
-                const { data: orderRows } = await supabaseClient
+                const { data: orderRows, error: orderErr } = await supabaseClient
                     .from('matic_orders')
                     .select('*')
                     .order('created_at', { ascending: false });
-                if (Array.isArray(orderRows) && orderRows.length > 0) {
+                if (orderErr) {
+                    supabaseLastError = orderErr.message;
+                } else if (Array.isArray(orderRows) && orderRows.length > 0) {
                     state.orders = orderRows.map(r => r.data);
                     if (state.currentView === 'orders') renderOrdersPage();
                     if (state.currentView === 'seller') renderSellerDashboard();
                 }
 
-                // Subscribe Real-Time untuk Pesanan & Katalog Lintas Perangkat
+                // Subscribe Real-Time untuk Pesanan, Katalog & Galeri Lintas Perangkat
                 supabaseClient
                     .channel('matic-stuff-realtime')
                     .on('postgres_changes', { event: '*', schema: 'public', table: 'matic_orders' }, (payload) => {
@@ -3394,12 +3523,24 @@
                     .on('postgres_changes', { event: '*', schema: 'public', table: 'matic_store_state' }, (payload) => {
                         if (payload.new?.key === 'catalog' && Array.isArray(payload.new.payload)) {
                             productsCatalog = payload.new.payload;
+                            localStorage.setItem('matic_products_catalog_v2', JSON.stringify(productsCatalog));
                             renderHomeGrid();
+                        }
+                        if (payload.new?.key === 'gallery' && Array.isArray(payload.new.payload)) {
+                            velocityGalleryPhotos = payload.new.payload;
+                            localStorage.setItem('matic_velocity_gallery_v2', JSON.stringify(velocityGalleryPhotos));
+                            renderHomeGrid();
+                        }
+                        if (payload.new?.key === 'admin_pin' && payload.new.payload?.pin) {
+                            localStorage.setItem('matic_admin_pin_v1', payload.new.payload.pin);
                         }
                     })
                     .subscribe();
+
+                if (notifyUser) showToast('Berhasil terhubung & sinkron dengan Supabase!', 'success');
             } catch (err) {
-                console.warn('Supabase fallback to local storage:', err);
+                supabaseLastError = err.message || 'Gagal koneksi Supabase';
+                if (notifyUser) showToast(supabaseLastError, 'error');
             }
         }
 
@@ -3458,6 +3599,9 @@
             openCloudConfigModal,
             closeCloudConfigModal,
             saveCloudConfig,
+            copySupabaseSqlSetup,
+            copySyncShareLink,
+            pushAllLocalDataToCloud,
             logoutAccount,
             sellerAdvanceOrder,
             simulateCourierDelivery,

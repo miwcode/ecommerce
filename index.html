@@ -1633,8 +1633,9 @@
                 const savedOrders = JSON.parse(localStorage.getItem('matic_orders_v1') || '[]');
                 state.orders = Array.isArray(savedOrders) ? savedOrders : [];
 
-                const savedUser = JSON.parse(localStorage.getItem('matic_user_v1') || 'null');
-                state.user = savedUser;
+                // Always start logged-out (guest) on initial page load for security
+                localStorage.removeItem('matic_user_v1');
+                state.user = null;
 
                 const savedAddresses = JSON.parse(localStorage.getItem('matic_addresses_v1') || '[]');
                 state.savedAddresses = Array.isArray(savedAddresses) ? savedAddresses : [];
@@ -3611,24 +3612,6 @@ ${ordersContext}`;
             state.chatMessages[typingIndex] = { sender: 'admin', text: reply };
             if (sendBtn) sendBtn.disabled = false;
             renderChatMessages();
-        }
-
-        function sendChatMessage(event) {
-            event.preventDefault();
-            const input = document.getElementById('chat-widget-input');
-            const text = input?.value.trim();
-            if (!text) return;
-            state.chatMessages.push({ sender: 'user', text });
-            input.value = '';
-            renderChatMessages();
-
-            setTimeout(() => {
-                state.chatMessages.push({
-                    sender: 'admin',
-                    text: 'Siap bro! Untuk Aerox/NMAX/Vario LED/Beat FI langsung PnP Model U. Bisa request TB sampai 32mm ya.'
-                });
-                renderChatMessages();
-            }, 650);
         }
 
         // ==================== CLOUD SYNC (SUPABASE & WHATSAPP OTP) ====================

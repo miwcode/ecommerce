@@ -34,7 +34,6 @@
             transform: translateY(-1px);
             box-shadow: 0 10px 22px -6px rgba(47, 91, 255, 0.55);
         }
-        /* Hide scrollbars cleanly for horizontal pills on mobile */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -83,7 +82,6 @@
                         <i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i>
                     </button>
 
-                    <!-- Hidden on mobile because already in bottom bar -->
                     <button type="button" id="nav-orders" onclick="switchView('orders')" aria-label="Pesanan Saya" title="Pesanan Saya"
                             class="nav-link-btn hidden sm:flex w-9 h-9 rounded-full hover:bg-slate-100 text-slate-700 items-center justify-center transition relative">
                         <i class="fa-solid fa-box-open text-sm"></i>
@@ -105,7 +103,7 @@
                             <i id="nav-auth-caret" class="fa-solid fa-chevron-down text-[9px] hidden opacity-80"></i>
                         </button>
 
-                        <!-- Active Member & Address Dropdown (Responsive fixed on mobile so never cut off) -->
+                        <!-- Active Member & Address Dropdown -->
                         <div id="account-dropdown-menu" class="hidden fixed inset-x-3 top-20 sm:absolute sm:inset-auto sm:right-0 sm:mt-2.5 sm:w-[390px] bg-white rounded-3xl border border-slate-200 shadow-2xl p-4 sm:p-5 z-50 animate-fade text-left">
                             <div class="p-3.5 rounded-2xl bg-[#0B1A5C] text-white flex items-center justify-between gap-3 mb-3.5">
                                 <div class="min-w-0">
@@ -276,7 +274,7 @@
                 </div>
             </div>
 
-            <!-- Sidebar (Horizontal Pills on Mobile, Vertical Sidebar on Desktop) + Product Grid -->
+            <!-- Sidebar + Product Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
                 <aside class="lg:col-span-3 lg:bg-white lg:rounded-3xl lg:border lg:border-slate-200 lg:p-4 lg:shadow-sm">
                     <div class="hidden lg:block text-xs font-black uppercase tracking-wider text-slate-400 px-3 py-1 mb-2">Kategori</div>
@@ -588,10 +586,11 @@
                     </div>
                     <div>
                         <label class="block font-extrabold text-[#0B0F14] mb-1">PIN Keamanan Toko</label>
-                        <input type="password" id="admin-pin-input" placeholder="••••••" class="w-full px-4 py-3 rounded-2xl border border-slate-200 font-mono font-black tracking-widest">
+                        <input type="password" id="admin-pin-input" placeholder="Masukkan PIN Admin (Default: 123456)"
+                               class="w-full px-4 py-3 rounded-2xl border border-slate-200 font-mono font-black tracking-widest">
                     </div>
-                    <button type="button" onclick="loginAsAdmin()" class="w-full py-3 rounded-full bg-[#2F5BFF] text-white font-black hover:bg-[#0B1A5C] transition">
-                        Masuk ke Dashboard Penjual
+                    <button type="button" onclick="loginAdminSeller()" class="w-full py-3 rounded-full bg-[#0B0F14] text-[#D4F53C] font-black hover:bg-[#2F5BFF] hover:text-white transition">
+                        Buka Dashboard Penjual
                     </button>
                 </div>
             </div>
@@ -599,51 +598,148 @@
 
         <!-- ==================== VIEW 7: SELLER DASHBOARD ==================== -->
         <section id="view-seller" class="view-section hidden space-y-5 animate-fade">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div>
-                    <span class="px-3 py-1 rounded-full bg-[#D4F53C] text-[#0B0F14] text-[10px] font-black uppercase">Mode Penjual Aktif</span>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#D4F53C] text-[#0B0F14] text-[10px] font-black uppercase tracking-wider">
+                        <i class="fa-solid fa-shield-halved"></i> Mode Admin Toko
+                    </span>
                     <h1 class="text-xl sm:text-2xl font-black text-[#0B0F14] mt-1">Dashboard Penjual MATIC STUFF</h1>
+                    <p class="text-xs text-slate-500">Pantau omzet bulanan/tahunan, pesanan masuk, katalog, dan integrasi API.</p>
                 </div>
-                <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
-                    <button type="button" onclick="createNewSellerProduct()" class="px-3.5 py-2.5 rounded-full bg-[#2F5BFF] text-white text-[11px] sm:text-xs font-black hover:bg-[#0B1A5C] transition text-center">
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="createNewSellerProduct()" class="px-4 py-2.5 rounded-full bg-[#2F5BFF] text-white text-xs font-black hover:bg-[#0B1A5C] transition">
                         + Tambah Produk
                     </button>
-                    <button type="button" onclick="openCloudConfigModal()" class="px-3.5 py-2.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] sm:text-xs font-extrabold text-emerald-700 hover:bg-emerald-100 transition text-center">
-                        <i class="fa-solid fa-plug-circle-bolt mr-1"></i> WA OTP & Cloud
+                    <button type="button" onclick="openCloudConfigModal()" class="px-4 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-black hover:bg-emerald-700 transition">
+                        <i class="fa-solid fa-cloud mr-1"></i> Integrasi WA OTP & Cloud
                     </button>
-                    <button type="button" onclick="openChangePinModal()" class="px-3.5 py-2.5 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-extrabold text-[#0B0F14] hover:border-[#0B0F14] transition text-center">
-                        <i class="fa-solid fa-key mr-1 text-[#2F5BFF]"></i> Ganti PIN
-                    </button>
-                    <button type="button" onclick="logoutAccount(); switchView('home');" class="px-3.5 py-2.5 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-extrabold text-rose-600 hover:bg-rose-50 transition text-center">
-                        Kunci & Keluar
+                    <button type="button" onclick="openChangePinModal()" class="px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0B0F14] text-xs font-extrabold transition">
+                        <i class="fa-solid fa-key mr-1"></i> Ganti PIN
                     </button>
                 </div>
             </div>
 
-            <!-- Seller KPI Cards -->
+            <!-- Top KPI Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
                 <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-                    <div class="text-xs font-bold text-slate-400">Total Omzet Penjualan</div>
-                    <div id="seller-stat-revenue" class="text-xl sm:text-2xl font-black text-[#0B0F14] mt-1">Rp 0</div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Total Omzet Lunas</div>
+                    <div id="seller-stat-revenue" class="text-xl sm:text-2xl font-black text-[#2F5BFF] mt-1">Rp 0</div>
                 </div>
                 <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-                    <div class="text-xs font-bold text-slate-400">Pesanan Perlu Diproses</div>
-                    <div id="seller-stat-orders" class="text-xl sm:text-2xl font-black text-[#2F5BFF] mt-1">0</div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Perlu Dikemas</div>
+                    <div id="seller-stat-orders" class="text-xl sm:text-2xl font-black text-amber-600 mt-1">0</div>
                 </div>
                 <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-                    <div class="text-xs font-bold text-slate-400">Total Stok Tersedia</div>
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Total Stok Gudang</div>
                     <div id="seller-stat-stock" class="text-xl sm:text-2xl font-black text-emerald-600 mt-1">0 pcs</div>
                 </div>
             </div>
 
-            <!-- Incoming Orders -->
+            <!-- Sales Recap Section (Rekapan Penjualan Per Bulan / Per Tahun) -->
             <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                     <div>
-                        <h2 class="font-black text-base text-[#0B0F14]">Pesanan Masuk & Pengiriman</h2>
-                        <p class="text-[11px] text-slate-500">Daftar transaksi masuk lengkap dengan rincian part, kurir, dan status pembayaran.</p>
+                        <h2 class="font-black text-base text-[#0B0F14] flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-[#2F5BFF]"></i> Rekapan Penjualan Bulanan & Tahunan
+                        </h2>
+                        <p class="text-[11px] text-slate-500">Filter laporan omzet, unit terjual, dan performa produk per bulan atau per tahun.</p>
                     </div>
-                    <span id="seller-orders-badge" class="px-3 py-1 rounded-full bg-slate-100 text-[#0B0F14] text-[11px] font-extrabold">0 Pesanan</span>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <!-- Mode Period Selector -->
+                        <div class="inline-flex p-1 rounded-full bg-slate-100 text-[11px] font-extrabold">
+                            <button type="button" id="recap-mode-month" onclick="setRecapPeriodMode('month')" class="px-3 py-1.5 rounded-full bg-[#0B0F14] text-white transition">Per Bulan</button>
+                            <button type="button" id="recap-mode-year" onclick="setRecapPeriodMode('year')" class="px-3 py-1.5 rounded-full text-slate-600 transition">Per Tahun</button>
+                            <button type="button" id="recap-mode-all" onclick="setRecapPeriodMode('all')" class="px-3 py-1.5 rounded-full text-slate-600 transition">Semua</button>
+                        </div>
+
+                        <!-- Month & Year Dropdowns -->
+                        <select id="recap-filter-month" onchange="renderSellerDashboard()" class="px-3 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-extrabold text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF]">
+                            <option value="0">Januari</option>
+                            <option value="1">Februari</option>
+                            <option value="2">Maret</option>
+                            <option value="3">April</option>
+                            <option value="4">Mei</option>
+                            <option value="5">Juni</option>
+                            <option value="6">Juli</option>
+                            <option value="7">Agustus</option>
+                            <option value="8">September</option>
+                            <option value="9">Oktober</option>
+                            <option value="10">November</option>
+                            <option value="11">Desember</option>
+                        </select>
+
+                        <select id="recap-filter-year" onchange="renderSellerDashboard()" class="px-3 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-extrabold text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF]"></select>
+
+                        <button type="button" onclick="copySalesRecapReport()" class="px-3.5 py-2 rounded-full bg-slate-900 hover:bg-[#2F5BFF] text-white text-[11px] font-extrabold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-copy"></i> <span>Salin Laporan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Period Label & Summary KPIs -->
+                <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-bold text-slate-500">Periode Laporan: <b id="recap-period-label" class="text-[#0B0F14]">Desember 2026</b></span>
+                    <span class="font-extrabold text-[#2F5BFF]" id="recap-period-revenue">Omzet: Rp 0</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                    <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                        <div class="text-[10px] font-bold text-slate-400 uppercase">Total Transaksi</div>
+                        <div id="recap-total-tx" class="font-black text-base text-[#0B0F14] mt-0.5">0 Order</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
+                        <div class="text-[10px] font-bold text-emerald-700 uppercase">Lunas / Diproses</div>
+                        <div id="recap-paid-tx" class="font-black text-base text-emerald-800 mt-0.5">0 Order</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-blue-50/70 border border-blue-200/70">
+                        <div class="text-[10px] font-bold text-[#2F5BFF] uppercase">Total Part Terjual</div>
+                        <div id="recap-items-sold" class="font-black text-base text-[#0B1A5C] mt-0.5">0 Pcs</div>
+                    </div>
+                    <div class="p-3 rounded-2xl bg-amber-50/70 border border-amber-200/70">
+                        <div class="text-[10px] font-bold text-amber-700 uppercase">Belum Bayar</div>
+                        <div id="recap-unpaid-tx" class="font-black text-base text-amber-800 mt-0.5">0 Order</div>
+                    </div>
+                </div>
+
+                <!-- Yearly 12-Month Breakdown (Shown when mode === 'year') -->
+                <div id="seller-yearly-breakdown-box" class="hidden space-y-2 pt-1">
+                    <div class="text-[11px] font-black uppercase tracking-wider text-slate-400">Rincian Penjualan Tiap Bulan</div>
+                    <div id="seller-yearly-months-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- Product Sales Breakdown -->
+                <div class="space-y-2 pt-1">
+                    <div class="text-[11px] font-black uppercase tracking-wider text-slate-400">Rincian Part Terjual Pada Periode Ini</div>
+                    <div id="seller-sales-recap-list" class="space-y-2"></div>
+                </div>
+            </div>
+
+            <!-- Incoming Orders + Search by Invoice Code -->
+            <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-black text-base text-[#0B0F14]">Pesanan Masuk & Pengiriman</h2>
+                            <span id="seller-orders-badge" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-[#0B0F14] text-[11px] font-extrabold">0 Pesanan</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Cari kode pesanan (ZGL-...), nama pembeli, nomor WA, atau hapus pesanan dummy.</p>
+                    </div>
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <div class="relative flex-1 sm:w-72">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="seller-order-search" oninput="renderSellerDashboard()"
+                                   placeholder="Cari kode pesanan / nama / produk..."
+                                   class="w-full pl-9 pr-8 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-bold text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF]">
+                            <button type="button" id="seller-order-search-clear" onclick="clearSellerOrderSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-black">×</button>
+                        </div>
+                        <select id="seller-order-status-filter" onchange="renderSellerDashboard()" class="px-3 py-2 rounded-full bg-slate-50 border border-slate-200 text-xs font-extrabold text-[#0B0F14] focus:outline-none focus:border-[#2F5BFF]">
+                            <option value="ALL">Semua Status</option>
+                            <option value="Menunggu Pembayaran">Belum Bayar</option>
+                            <option value="Dikemas Penjual">Dikemas</option>
+                            <option value="Dalam Pengiriman">Dikirim</option>
+                            <option value="Paket Tiba">Selesai</option>
+                        </select>
+                    </div>
                 </div>
                 <div id="seller-orders-list" class="grid grid-cols-1 gap-4"></div>
             </div>
@@ -1201,26 +1297,34 @@
         <div id="chat-widget-box" class="hidden mb-3 w-[calc(100vw-1.5rem)] max-w-sm bg-white rounded-3xl border border-slate-200 shadow-2xl overflow-hidden animate-fade">
             <div class="bg-[#0B0F14] text-white px-4 py-3.5 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-[#D4F53C]"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#D4F53C] animate-pulse"></span>
                     <div>
-                        <div class="font-extrabold text-xs">Chat Admin MATIC STUFF</div>
-                        <div class="text-[10px] text-slate-300">Tanya ukuran TB & kecocokan motor</div>
+                        <div class="font-extrabold text-xs flex items-center gap-1.5">
+                            <span>Asisten AI & Admin MATIC STUFF</span>
+                            <span class="px-1.5 py-0.5 rounded-md bg-[#2F5BFF] text-[9px] font-black">AI</span>
+                        </div>
+                        <div class="text-[10px] text-slate-300">Tanya ukuran TB, motor PnP, harga & lacak paket</div>
                     </div>
                 </div>
                 <button type="button" onclick="toggleChatWidget()" class="text-slate-300 hover:text-white">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
+            <div class="px-3 py-2 bg-slate-100/80 border-b border-slate-200/70 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <button type="button" onclick="sendQuickChatPrompt('Motor Aerox / NMAX cocok pakai model apa?')" class="flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-extrabold text-[#0B0F14] hover:border-[#2F5BFF] transition">PnP Aerox/NMAX?</button>
+                <button type="button" onclick="sendQuickChatPrompt('Bedanya Model U, Model L, dan Corong apa?')" class="flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-extrabold text-[#0B0F14] hover:border-[#2F5BFF] transition">Model U vs L?</button>
+                <button type="button" onclick="sendQuickChatPrompt('Bisa request ukuran TB berapa mm & dapat bonus apa?')" class="flex-shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-extrabold text-[#0B0F14] hover:border-[#2F5BFF] transition">Request TB & Bonus</button>
+            </div>
             <div id="chat-messages-list" class="h-60 overflow-y-auto p-3.5 space-y-2.5 bg-slate-50/50"></div>
             <form onsubmit="sendChatMessage(event)" class="p-2.5 bg-white border-t border-slate-100 flex items-center gap-2">
-                <input type="text" id="chat-widget-input" placeholder="Tulis pesan..." class="flex-1 min-w-0 px-3.5 py-2 rounded-full bg-slate-100 text-xs font-semibold focus:outline-none">
-                <button type="submit" class="w-9 h-9 rounded-full bg-[#2F5BFF] text-white flex items-center justify-center text-xs flex-shrink-0">
+                <input type="text" id="chat-widget-input" placeholder="Tanya seputar part atau nomor resi..." class="flex-1 min-w-0 px-3.5 py-2 rounded-full bg-slate-100 text-xs font-semibold focus:outline-none">
+                <button type="submit" id="chat-send-btn" class="w-9 h-9 rounded-full bg-[#2F5BFF] text-white flex items-center justify-center text-xs flex-shrink-0 hover:bg-[#0B1A5C] transition">
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
             </form>
         </div>
 
-        <button type="button" onclick="toggleChatWidget()" aria-label="Buka Live Chat"
+        <button type="button" onclick="toggleChatWidget()" aria-label="Buka Asisten AI & Chat Admin"
                 class="ml-auto w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0B0F14] text-[#D4F53C] shadow-xl hover:bg-[#2F5BFF] hover:text-white transition flex items-center justify-center text-base sm:text-lg">
             <i class="fa-solid fa-comment-dots"></i>
         </button>
@@ -1231,7 +1335,6 @@
 
     <script>
         // ==================== SUPABASE & MIDTRANS CONFIGURATION ====================
-        // Isi kunci API kamu di dalam tanda kutip di bawah ini (jangan hapus tanda kutip atau koma di belakangnya):
         const DEFAULT_INTEGRATION_CONFIG = {
             waGatewayUrl: 'https://api.fonnte.com/send',
             waApiToken: '',
@@ -2298,19 +2401,24 @@
             const newOrder = {
                 id: invoiceId,
                 createdAt: new Date().toLocaleString('id-ID'),
+                createdAtIso: new Date().toISOString(),
                 customerName: name,
                 customerPhone: phone,
                 destination: state.destinationName,
                 address,
                 courier: state.selectedCourier,
+                shippingCost: state.shippingCost,
                 paymentMethod: state.paymentMethod,
                 paymentMethodLabel: state.paymentMethodLabel,
                 paymentStatus: isCod ? 'COD (Bayar di Tempat)' : 'Menunggu Pembayaran',
                 status: isCod ? 'Dikemas Penjual' : 'Menunggu Pembayaran',
-                total: grandTotal,
                 items: JSON.parse(JSON.stringify(state.cart)),
+                total: grandTotal,
                 timeline: [
-                    { time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }), text: 'Pesanan berhasil dibuat oleh pembeli' }
+                    {
+                        time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                        text: isCod ? 'Pesanan COD diterima & sedang dikemas penjual' : 'Pesanan dibuat, menunggu konfirmasi pembayaran'
+                    }
                 ]
             };
 
@@ -2318,6 +2426,7 @@
             await saveOrdersToStorage(newOrder);
 
             state.cart = [];
+            state.voucherDiscount = 0;
             saveCartToStorage();
             closeCheckoutModal();
 
@@ -2329,53 +2438,58 @@
             }
         }
 
+        // ==================== PAYMENT GATEWAY & ORDERS TRACKING ====================
         function openPaymentGatewayModal(order) {
             state.activeOrderForGateway = order;
-            document.getElementById('pg-method-label').textContent = order.paymentMethodLabel;
+            document.getElementById('pg-method-label').textContent = order.paymentMethodLabel || order.paymentMethod;
             document.getElementById('pg-invoice-id').textContent = order.id;
             document.getElementById('pg-total-amount').textContent = formatRupiah(order.total);
 
             const body = document.getElementById('pg-instruction-body');
             if (order.paymentMethod === 'QRIS') {
                 body.innerHTML = `
-                    <div class="p-4 rounded-2xl border border-slate-200 text-center space-y-2">
-                        <div class="w-36 h-36 sm:w-40 sm:h-40 mx-auto rounded-2xl bg-slate-900 text-white flex flex-col items-center justify-center p-3">
-                            <i class="fa-solid fa-qrcode text-5xl sm:text-6xl text-[#D4F53C]"></i>
-                            <span class="text-[9px] font-mono mt-2">QRIS MATIC STUFF</span>
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-white text-center space-y-2">
+                        <div class="w-36 h-36 mx-auto rounded-2xl bg-slate-900 text-white flex flex-col items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-qrcode text-5xl text-[#D4F53C]"></i>
+                            <span class="text-[10px] font-mono">QRIS MATIC STUFF</span>
                         </div>
-                        <p class="text-[11px] text-slate-500">Scan QRIS menggunakan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking.</p>
-                    </div>`;
+                        <p class="text-[11px] text-slate-500">Scan QRIS di atas melalui M-Banking, DANA, GoPay, atau ShopeePay.</p>
+                    </div>
+                `;
             } else if (order.paymentMethod === 'VA') {
                 body.innerHTML = `
-                    <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-2 text-xs">
-                        <div class="font-bold text-slate-500">Nomor Virtual Account (BCA / BRI / Mandiri):</div>
-                        <div class="font-mono font-black text-base sm:text-lg text-[#0B1A5C] tracking-wider break-all">88019${order.id.replace(/\D/g, '')}</div>
-                        <div class="text-[11px] text-slate-500">a.n. MATIC STUFF OFFICIAL</div>
-                    </div>`;
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2 text-xs">
+                        <div class="text-[11px] font-bold text-slate-500">Nomor Virtual Account (BCA / BRI / Mandiri):</div>
+                        <div class="font-mono font-black text-base text-[#0B0F14] bg-white px-3.5 py-2.5 rounded-xl border border-slate-200">88019283746510</div>
+                        <p class="text-[11px] text-slate-500">Transfer sesuai nominal tagihan agar terverifikasi otomatis.</p>
+                    </div>
+                `;
             } else {
                 body.innerHTML = `
-                    <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2 text-xs">
-                        <div class="font-bold text-slate-600">Transfer E-Wallet (DANA / GoPay):</div>
-                        <div class="font-mono font-black text-base sm:text-lg text-emerald-700">0812-3456-7890</div>
-                        <div class="text-[11px] text-slate-500">a.n. MATIC STUFF STORE</div>
-                    </div>`;
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-2 text-xs">
+                        <div class="text-[11px] font-bold text-slate-500">Kode Pembayaran E-Wallet:</div>
+                        <div class="font-mono font-black text-base text-[#2F5BFF] bg-white px-3.5 py-2.5 rounded-xl border border-slate-200">EW-${order.id}</div>
+                        <p class="text-[11px] text-slate-500">Selesaikan pembayaran melalui aplikasi e-wallet pilihan kamu.</p>
+                    </div>
+                `;
             }
 
-            let secondsLeft = 15 * 60;
-            clearInterval(paymentTimerInterval);
+            if (paymentTimerInterval) clearInterval(paymentTimerInterval);
+            let secondsLeft = 900;
+            const countdownEl = document.getElementById('pg-countdown');
             paymentTimerInterval = setInterval(() => {
                 secondsLeft = Math.max(0, secondsLeft - 1);
                 const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
                 const secs = String(secondsLeft % 60).padStart(2, '0');
-                const cd = document.getElementById('pg-countdown');
-                if (cd) cd.textContent = `${mins}:${secs}`;
+                if (countdownEl) countdownEl.textContent = `${mins}:${secs}`;
+                if (secondsLeft <= 0) clearInterval(paymentTimerInterval);
             }, 1000);
 
             document.getElementById('payment-gateway-modal').classList.remove('hidden');
         }
 
         function closePaymentGatewayModal() {
-            clearInterval(paymentTimerInterval);
+            if (paymentTimerInterval) clearInterval(paymentTimerInterval);
             document.getElementById('payment-gateway-modal').classList.add('hidden');
             switchView('orders');
         }
@@ -2387,155 +2501,135 @@
             order.status = 'Dikemas Penjual';
             order.timeline.push({
                 time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
-                text: `Pembayaran LUNAS via ${order.paymentMethodLabel}`
+                text: 'Pembayaran berhasil dikonfirmasi, paket sedang dikemas'
             });
-
-            order.items.forEach(item => {
-                const prod = productsCatalog.find(p => p.id === item.productId);
-                if (prod) {
-                    prod.stock = Math.max(0, (prod.stock || 0) - item.qty);
-                    prod.sold = (prod.sold || 0) + item.qty;
-                }
-            });
-
-            await saveCatalogToStorage(true);
             await saveOrdersToStorage(order);
             closePaymentGatewayModal();
-            showToast(`Pembayaran ${order.id} LUNAS! Penjual segera mengemas paket.`, 'success');
-        }
-
-        // ==================== ORDERS & TRACKING ====================
-        function getTrackingStepIndex(order) {
-            if (order.status === 'Paket Tiba') return 3;
-            if (order.status === 'Dalam Pengiriman') return 2;
-            if (order.status === 'Dikemas Penjual' || order.paymentStatus === 'LUNAS') return 1;
-            return 0;
+            showToast(`Pembayaran ${order.id} lunas! Paket segera dikemas.`, 'success');
         }
 
         function renderOrdersPage() {
             const container = document.getElementById('orders-list-container');
             if (!container) return;
+
             const query = (document.getElementById('order-track-input')?.value || '').trim().toUpperCase();
-            const list = state.orders.filter(o => !query || o.id.toUpperCase().includes(query) || o.customerName.toUpperCase().includes(query));
+            const list = state.orders.filter(o => !query || (o.id || '').toUpperCase().includes(query));
 
             if (!list.length) {
-                container.innerHTML = `<div class="bg-white rounded-3xl border border-slate-200 p-8 text-center text-xs text-slate-500">Belum ada riwayat pesanan. Yuk mulai belanja part matic kamu!</div>`;
+                container.innerHTML = `<div class="bg-white rounded-3xl border border-slate-200 p-8 text-center space-y-3">
+                    <div class="text-xs sm:text-sm font-extrabold text-slate-600">${query ? 'Nomor invoice tidak ditemukan' : 'Belum ada riwayat pesanan'}</div>
+                    <button type="button" onclick="switchView('home')" class="px-5 py-2.5 rounded-full bg-[#2F5BFF] text-white text-xs font-black">Mulai Belanja</button>
+                </div>`;
                 return;
             }
 
-            const stepsMeta = [
-                { label: 'Order Dibuat', icon: 'fa-receipt' },
-                { label: 'Dikemas', icon: 'fa-box' },
-                { label: 'Dikirim', icon: 'fa-truck-fast' },
-                { label: 'Paket Tiba', icon: 'fa-house-circle-check' }
-            ];
+            const steps = ['Order Dibuat', 'Dikemas', 'Dikirim Kurir', 'Paket Tiba'];
+            const stepIcons = ['fa-receipt', 'fa-box', 'fa-truck-fast', 'fa-house-circle-check'];
 
             container.innerHTML = list.map(o => {
-                const currentStep = getTrackingStepIndex(o);
-                const progressPct = (currentStep / (stepsMeta.length - 1)) * 100;
-                const destinationText = o.destination || o.address || 'Alamat Tujuan Pembeli';
-                const courierText = o.courier || 'Kurir Reguler';
+                let currentStep = 0;
+                if (o.status === 'Dikemas Penjual') currentStep = 1;
+                if (o.status === 'Dalam Pengiriman') currentStep = 2;
+                if (o.status === 'Paket Tiba') currentStep = 3;
+
+                const progressPercent = (currentStep / (steps.length - 1)) * 100;
+                const destLabel = o.destination || o.address || 'Alamat Tujuan';
+                const firstProductId = o.items?.[0]?.productId || 'vel-model-u';
 
                 return `
-                <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 text-xs">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <span class="font-mono font-black text-xs sm:text-sm text-[#0B0F14]">${o.id}</span>
-                            <span class="text-[11px] text-slate-400">${o.createdAt}</span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <span class="px-2.5 py-1 rounded-full bg-blue-50 text-[#2F5BFF] font-extrabold text-[10px] sm:text-xs">${o.status}</span>
-                            <span class="px-2.5 py-1 rounded-full ${o.paymentStatus === 'LUNAS' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} font-extrabold text-[10px] sm:text-xs">${o.paymentStatus}</span>
-                        </div>
-                    </div>
-
-                    <div class="p-3.5 sm:p-5 rounded-2xl bg-slate-50/90 border border-slate-200/80 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                            <div class="flex items-start sm:items-center gap-2 font-extrabold text-[#0B0F14] text-[11px] sm:text-xs">
-                                <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-[#0B0F14] text-[#D4F53C] flex items-center justify-center text-[10px] sm:text-xs flex-shrink-0">
-                                    <i class="fa-solid fa-box-open"></i>
-                                </span>
-                                <span class="leading-snug">${courierText} • ${destinationText}</span>
+                    <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4 text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono font-black text-sm text-[#0B0F14]">${o.id}</span>
+                                <span class="text-[11px] text-slate-400">${o.createdAt}</span>
                             </div>
-                            <span class="text-[10px] sm:text-[11px] font-bold text-[#2F5BFF] pl-8 sm:pl-0">Resi: ${o.id.replace('ZGL', 'MTC')}</span>
-                        </div>
-
-                        <div class="relative pt-2 pb-1 px-1 sm:px-6">
-                            <div class="absolute top-6 left-6 right-6 sm:left-12 sm:right-12 h-0.5 border-t-2 border-dashed border-slate-300"></div>
-                            <div class="absolute top-6 left-6 sm:left-12 h-0.5 bg-[#2F5BFF] transition-all duration-500" style="width: calc(${progressPct}% * 0.82);"></div>
-
-                            <div class="relative z-10 grid grid-cols-4 gap-1 sm:gap-2 text-center">
-                                ${stepsMeta.map((st, idx) => {
-                                    const isDone = idx <= currentStep;
-                                    const isCurrent = idx === currentStep;
-                                    return `
-                                        <div class="flex flex-col items-center gap-1.5">
-                                            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-[11px] sm:text-xs border-2 transition ${
-                                                isCurrent
-                                                    ? 'bg-[#2F5BFF] text-white border-[#2F5BFF] ring-4 ring-blue-100 shadow-sm'
-                                                    : isDone
-                                                    ? 'bg-[#0B0F14] text-[#D4F53C] border-[#0B0F14]'
-                                                    : 'bg-white text-slate-400 border-slate-300 border-dashed'
-                                            }">
-                                                <i class="fa-solid ${st.icon}"></i>
-                                            </div>
-                                            <span class="text-[9px] sm:text-[11px] font-extrabold leading-tight ${isDone ? 'text-[#0B0F14]' : 'text-slate-400'}">${st.label}</span>
-                                        </div>
-                                    `;
-                                }).join('')}
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2.5 py-1 rounded-full bg-blue-50 text-[#2F5BFF] font-extrabold text-[10px]">${o.status}</span>
+                                <span class="px-2.5 py-1 rounded-full ${o.paymentStatus === 'LUNAS' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} font-extrabold text-[10px]">${o.paymentStatus}</span>
                             </div>
                         </div>
 
-                        <div class="pt-3 border-t border-dashed border-slate-200 space-y-1.5">
-                            ${(o.timeline || []).map((t, i) => {
-                                const stepDesc = t.text || t.desc || t.status || 'Pembaruan status pesanan';
-                                return `
-                                <div class="flex items-start gap-2 text-[11px]">
-                                    <span class="mt-1.5 w-2 h-2 rounded-full flex-shrink-0 ${i === o.timeline.length - 1 ? 'bg-[#2F5BFF] ring-2 ring-blue-200' : 'bg-slate-400'}"></span>
-                                    <div class="text-slate-600 leading-snug"><b class="font-mono text-[#0B0F14]">[${t.time || '-'}]</b> ${stepDesc}</div>
+                        <div class="p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-200/70 space-y-4">
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                <span class="font-extrabold text-[#0B0F14]"><i class="fa-solid fa-truck text-[#2F5BFF] mr-1.5"></i>Kurir: ${o.courier} • Tujuan: ${destLabel}</span>
+                                <span class="font-mono font-bold text-[#2F5BFF]">Resi: ${o.id}</span>
+                            </div>
+
+                            <!-- Step Progress Track with Connecting Solid & Dashed Lines -->
+                            <div class="relative pt-1">
+                                <!-- Background Dashed Line -->
+                                <div class="absolute top-[20px] sm:top-[22px] left-[12.5%] right-[12.5%] border-t-2 border-dashed border-slate-300 z-0"></div>
+                                <!-- Active Solid Blue Progress Line -->
+                                <div class="absolute top-[20px] sm:top-[22px] left-[12.5%] right-[12.5%] h-[3px] z-0 pointer-events-none">
+                                    <div class="h-full bg-[#2F5BFF] rounded-full transition-all duration-500" style="width: ${progressPercent}%"></div>
                                 </div>
-                            `;
-                            }).join('')}
+
+                                <div class="grid grid-cols-4 gap-1 sm:gap-2 relative z-10">
+                                    ${steps.map((st, idx) => {
+                                        const done = idx <= currentStep;
+                                        const isCurrent = idx === currentStep;
+                                        return `
+                                            <div class="flex flex-col items-center text-center">
+                                                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-xs transition ${done ? 'bg-[#2F5BFF] text-white shadow-sm' : 'bg-white border-2 border-slate-200 text-slate-400'} ${isCurrent ? 'ring-4 ring-blue-100' : ''}">
+                                                    <i class="fa-solid ${stepIcons[idx]}"></i>
+                                                </div>
+                                                <span class="text-[10px] sm:text-[11px] font-extrabold mt-1.5 leading-tight ${done ? 'text-[#0B0F14]' : 'text-slate-400'}">${st}</span>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5 pt-2 border-t border-slate-200/70 text-[11px]">
+                                ${(o.timeline || []).map((t, i, arr) => `
+                                    <div class="flex items-start gap-2">
+                                        <span class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0 ${i === arr.length - 1 ? 'bg-[#2F5BFF]' : 'bg-slate-300'}"></span>
+                                        <span class="text-slate-600"><b class="text-[#0B0F14]">[${t.time}]</b> ${t.text || t.desc || t.status || ''}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            ${(o.items || []).map(it => `
+                                <div class="flex justify-between gap-2 text-xs">
+                                    <span class="font-bold text-[#0B0F14]">${it.name} (${it.variant}) × ${it.qty}</span>
+                                    <span class="font-extrabold text-[#0B0F14]">${formatRupiah(it.price * it.qty)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                            <div class="font-black text-sm text-[#0B0F14]">Total: ${formatRupiah(o.total)}</div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${o.status === 'Menunggu Pembayaran' ? `
+                                    <button type="button" onclick="openPaymentGatewayModal(state.orders.find(x => x.id === '${o.id}'))" class="px-4 py-2 rounded-full bg-[#2F5BFF] text-white font-extrabold text-[11px]">Bayar Sekarang</button>` : ''}
+                                ${o.status === 'Dalam Pengiriman' ? `
+                                    <button type="button" onclick="confirmOrderReceived('${o.id}')" class="px-4 py-2 rounded-full bg-emerald-600 text-white font-extrabold text-[11px]">Konfirmasi Paket Diterima</button>` : ''}
+                                ${o.status === 'Paket Tiba' ? `
+                                    <button type="button" onclick="openReviewModal('${firstProductId}')" class="px-4 py-2 rounded-full bg-[#0B0F14] text-[#D4F53C] font-extrabold text-[11px]">Beri Ulasan</button>` : ''}
+                            </div>
                         </div>
                     </div>
-
-                    <div class="space-y-1.5">
-                        ${(o.items || []).map(it => `<div class="flex items-start justify-between gap-2 font-bold text-slate-700 text-[11px] sm:text-xs"><span>${it.name} (${it.variant}) × ${it.qty}</span><span class="whitespace-nowrap">${formatRupiah(it.price * it.qty)}</span></div>`).join('')}
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-slate-100">
-                        <div class="font-black text-sm text-[#0B0F14]">Total: ${formatRupiah(o.total)}</div>
-                        <div class="flex gap-2">
-                            ${o.status === 'Menunggu Pembayaran' ? `<button type="button" onclick="reopenPaymentGateway('${o.id}')" class="px-4 py-2 rounded-full bg-[#2F5BFF] text-white font-extrabold text-[11px]">Bayar Sekarang</button>` : ''}
-                            ${o.status === 'Dalam Pengiriman' ? `<button type="button" onclick="confirmOrderDelivered('${o.id}')" class="px-4 py-2 rounded-full bg-emerald-600 text-white font-extrabold text-[11px]">Paket Diterima</button>` : ''}
-                            ${o.status === 'Paket Tiba' && o.items?.[0] ? `<button type="button" onclick="openReviewModal('${o.items[0].productId}')" class="px-4 py-2 rounded-full bg-[#0B0F14] text-white font-extrabold text-[11px]">Beri Ulasan</button>` : ''}
-                        </div>
-                    </div>
-                </div>
-            `;
+                `;
             }).join('');
         }
 
-        function reopenPaymentGateway(orderId) {
-            const order = state.orders.find(o => o.id === orderId);
-            if (order) openPaymentGatewayModal(order);
-        }
-
-        async function confirmOrderDelivered(orderId) {
+        async function confirmOrderReceived(orderId) {
             const order = state.orders.find(o => o.id === orderId);
             if (!order) return;
             order.status = 'Paket Tiba';
             order.paymentStatus = 'LUNAS';
             order.timeline.push({
                 time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
-                text: 'Paket telah diterima oleh pembeli'
+                text: 'Paket dikonfirmasi diterima oleh pembeli'
             });
             await saveOrdersToStorage(order);
             renderOrdersPage();
-            showToast('Terima kasih! Pesanan selesai.', 'success');
+            showToast('Terima kasih! Pesanan selesai & ulasan produk sudah terbuka.', 'success');
         }
 
-        // ==================== AUTH (OTP & ADMIN PIN) ====================
+        // ==================== AUTHENTICATION (BUYER OTP & ADMIN PIN) ====================
         function switchAuthTab(tab) {
             ['login', 'register', 'admin'].forEach(t => {
                 const btn = document.getElementById(`auth-tab-${t}`);
@@ -2549,98 +2643,112 @@
             });
         }
 
-        async function requestBuyerOtp(mode) {
-            const phoneInput = document.getElementById(mode === 'register' ? 'reg-phone' : 'login-phone');
-            const nameInput = document.getElementById('reg-name');
-            const rawPhone = phoneInput ? phoneInput.value.trim() : '';
-            const name = nameInput && nameInput.value.trim() ? nameInput.value.trim() : 'Member Matic Stuff';
+        function normalizeWhatsappNumber(raw) {
+            let num = String(raw || '').replace(/\D/g, '');
+            if (num.startsWith('0')) num = '62' + num.slice(1);
+            if (num.startsWith('8')) num = '62' + num;
+            return num;
+        }
 
-            if (!rawPhone || rawPhone.replace(/\D/g, '').length < 9) {
-                showToast('Masukkan nomor WhatsApp aktif terlebih dahulu!', 'error');
+        async function requestBuyerOtp(mode) {
+            const phoneInput = document.getElementById(mode === 'login' ? 'login-phone' : 'reg-phone');
+            const nameInput = mode === 'register' ? document.getElementById('reg-name') : null;
+            const rawPhone = (phoneInput?.value || '').trim();
+            const buyerName = mode === 'register' ? (nameInput?.value || '').trim() : 'Member MATIC STUFF';
+
+            if (!rawPhone || rawPhone.length < 9) {
+                showToast('Masukkan nomor WhatsApp aktif yang valid!', 'error');
                 return;
             }
-
-            let formattedPhone = rawPhone.replace(/\D/g, '');
-            if (formattedPhone.startsWith('0')) {
-                formattedPhone = '62' + formattedPhone.slice(1);
-            } else if (!formattedPhone.startsWith('62')) {
-                formattedPhone = '62' + formattedPhone;
+            if (mode === 'register' && !buyerName) {
+                showToast('Masukkan nama lengkap terlebih dahulu!', 'error');
+                return;
             }
 
             const otpCode = String(Math.floor(1000 + Math.random() * 9000));
-            state.pendingOtp = { code: otpCode, phone: rawPhone, name };
+            state.pendingOtp = {
+                mode,
+                phone: rawPhone,
+                name: buyerName,
+                code: otpCode
+            };
 
-            const otpBox = document.getElementById(`otp-verify-box-${mode}`);
-            const hintEl = document.getElementById(`otp-demo-hint-${mode}`);
+            const box = document.getElementById(`otp-verify-box-${mode}`);
+            const hint = document.getElementById(`otp-demo-hint-${mode}`);
+            if (box) box.classList.remove('hidden');
+
             const cfg = getIntegrationConfig();
-
             if (cfg.waApiToken) {
-                showToast('Mengirim kode OTP ke WhatsApp kamu...', 'dark');
+                if (hint) hint.textContent = 'Terkirim ke WA';
                 try {
-                    const formData = new FormData();
-                    formData.append('target', formattedPhone);
-                    formData.append('message', `*MATIC STUFF OFFICIAL*\n\nKode OTP verifikasi akun kamu adalah: *${otpCode}*\n\nJangan berikan kode ini kepada siapa pun. Berlaku 5 menit.`);
-                    formData.append('countryCode', '62');
-
-                    const response = await fetch(cfg.waGatewayUrl || 'https://api.fonnte.com/send', {
+                    const targetWa = normalizeWhatsappNumber(rawPhone);
+                    await fetch(cfg.waGatewayUrl || 'https://api.fonnte.com/send', {
                         method: 'POST',
-                        headers: { 'Authorization': cfg.waApiToken },
-                        body: formData
+                        headers: {
+                            'Authorization': cfg.waApiToken,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            target: targetWa,
+                            message: `*MATIC STUFF Official*\nKode OTP verifikasi akun kamu adalah: *${otpCode}*\nJangan berikan kode ini kepada siapa pun.`
+                        })
                     });
-                    const result = await response.json();
-
-                    if (response.ok && (result.status === true || result.detail)) {
-                        if (otpBox) otpBox.classList.remove('hidden');
-                        if (hintEl && hintEl.parentElement) {
-                            hintEl.parentElement.innerHTML = `<span class="text-emerald-700 font-bold"><i class="fa-brands fa-whatsapp mr-1"></i> Kode OTP 4 digit telah dikirim ke WhatsApp <b>${rawPhone}</b>. Silakan cek pesan masuk!</span>`;
-                        }
-                        showToast(`Kode OTP berhasil terkirim ke WhatsApp ${rawPhone}!`, 'success');
-                        return;
-                    } else {
-                        throw new Error(result.reason || 'Token WA tidak valid / perangkat terputus');
-                    }
+                    showToast('Kode OTP berhasil dikirim ke WhatsApp kamu!', 'success');
                 } catch (err) {
-                    showToast('Gagal kirim WA API (' + err.message + '), beralih ke mode simulasi.', 'error');
+                    if (hint) hint.textContent = otpCode;
+                    showToast('OTP dibuat (cek kode di kotak verifikasi).', 'dark');
                 }
+            } else {
+                if (hint) hint.textContent = otpCode;
+                showToast(`Kode OTP simulasi: ${otpCode}`, 'success');
             }
-
-            if (otpBox) otpBox.classList.remove('hidden');
-            if (hintEl) hintEl.textContent = otpCode;
-            showToast(`Kode OTP Simulasi: ${otpCode} (Isi Token WA di Dashboard untuk kirim asli)`, 'success');
         }
 
         function verifyBuyerOtp(mode) {
-            const input = document.getElementById(`otp-input-${mode}`);
-            const code = input ? input.value.trim() : '';
-            if (!state.pendingOtp || code !== state.pendingOtp.code) {
-                showToast('Kode OTP salah! Periksa kembali.', 'error');
+            const inputCode = (document.getElementById(`otp-input-${mode}`)?.value || '').trim();
+            if (!state.pendingOtp || inputCode !== state.pendingOtp.code) {
+                showToast('Kode OTP tidak sesuai!', 'error');
                 return;
             }
+
             state.user = {
                 role: 'buyer',
                 name: state.pendingOtp.name,
                 phone: state.pendingOtp.phone
             };
+            state.pendingOtp = null;
             localStorage.setItem('matic_user_v1', JSON.stringify(state.user));
             updateNavbarAccountState();
             showToast(`Selamat datang, ${state.user.name}!`, 'success');
-            switchView('home');
+
+            if (state.cart.length) {
+                switchView('cart');
+            } else {
+                switchView('home');
+            }
         }
 
-        function loginAsAdmin() {
+        function loginAdminSeller() {
             const pin = (document.getElementById('admin-pin-input')?.value || '').trim();
             if (pin !== getAdminPin()) {
-                showToast('PIN Keamanan Toko salah!', 'error');
+                showToast('PIN Admin salah! Coba periksa kembali.', 'error');
                 return;
             }
-            state.user = { role: 'admin', name: 'Admin MATIC STUFF', phone: 'Official Store' };
+            state.user = {
+                role: 'admin',
+                name: 'Admin MATIC STUFF',
+                phone: 'Official Store'
+            };
             localStorage.setItem('matic_user_v1', JSON.stringify(state.user));
             updateNavbarAccountState();
-            showToast('Berhasil masuk ke Dashboard Penjual!', 'success');
             switchView('seller');
+            showToast('Berhasil masuk ke Dashboard Penjual!', 'success');
         }
 
         function openChangePinModal() {
+            document.getElementById('old-admin-pin').value = '';
+            document.getElementById('new-admin-pin').value = '';
+            document.getElementById('confirm-admin-pin').value = '';
             document.getElementById('change-pin-modal').classList.remove('hidden');
         }
 
@@ -2662,6 +2770,7 @@
                 showToast('Konfirmasi PIN baru tidak cocok!', 'error');
                 return;
             }
+
             localStorage.setItem('matic_admin_pin_v1', newPin);
             if (supabaseClient) {
                 await supabaseClient.from('matic_store_state').upsert({
@@ -2671,31 +2780,305 @@
                 });
             }
             closeChangePinModal();
-            showToast('PIN Keamanan Toko berhasil diperbarui!', 'success');
+            showToast('PIN keamanan toko berhasil diperbarui!', 'success');
         }
 
-        // ==================== SELLER DASHBOARD & EDITOR ====================
+        // ==================== SELLER DASHBOARD, SALES RECAP & EDITOR ====================
+        const ID_MONTH_NAMES = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        const ID_MONTH_SHORT = { jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, may: 4, jun: 5, jul: 6, agu: 7, aug: 7, sep: 8, okt: 9, oct: 9, nov: 10, des: 11, dec: 11 };
+        let recapPeriodMode = 'month'; // 'month' | 'year' | 'all'
+
+        function parseOrderDate(order) {
+            if (order.createdAtIso) {
+                const d = new Date(order.createdAtIso);
+                if (!isNaN(d.getTime())) return d;
+            }
+            const raw = String(order.createdAt || '');
+            // Format 1: "08 Des 2026, 08:15"
+            const mText = raw.match(/(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{4})/);
+            if (mText) {
+                const day = Number(mText[1]);
+                const monKey = mText[2].slice(0, 3).toLowerCase();
+                const year = Number(mText[3]);
+                if (monKey in ID_MONTH_SHORT) {
+                    return new Date(year, ID_MONTH_SHORT[monKey], day);
+                }
+            }
+            // Format 2: "9/12/2026, 11.08.00" (id-ID DD/MM/YYYY)
+            const mSlash = raw.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+            if (mSlash) {
+                return new Date(Number(mSlash[3]), Number(mSlash[2]) - 1, Number(mSlash[1]));
+            }
+            return new Date();
+        }
+
+        function ensureRecapSelectorsInitialized() {
+            const monthSel = document.getElementById('recap-filter-month');
+            const yearSel = document.getElementById('recap-filter-year');
+            if (!monthSel || !yearSel) return;
+
+            const now = new Date();
+            if (!yearSel.dataset.initialized) {
+                monthSel.value = String(now.getMonth());
+                yearSel.dataset.initialized = 'true';
+            }
+
+            const yearsSet = new Set([now.getFullYear(), now.getFullYear() - 1]);
+            state.orders.forEach(o => {
+                const d = parseOrderDate(o);
+                if (!isNaN(d.getFullYear())) yearsSet.add(d.getFullYear());
+            });
+            const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
+            const prevYear = yearSel.value || String(now.getFullYear());
+            yearSel.innerHTML = sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+            yearSel.value = sortedYears.includes(Number(prevYear)) ? prevYear : String(sortedYears[0]);
+
+            monthSel.classList.toggle('hidden', recapPeriodMode !== 'month');
+            yearSel.classList.toggle('hidden', recapPeriodMode === 'all');
+        }
+
+        function setRecapPeriodMode(mode) {
+            recapPeriodMode = mode;
+            ['month', 'year', 'all'].forEach(m => {
+                const btn = document.getElementById(`recap-mode-${m}`);
+                if (btn) {
+                    btn.className = m === mode
+                        ? 'px-3 py-1.5 rounded-full bg-[#0B0F14] text-white transition'
+                        : 'px-3 py-1.5 rounded-full text-slate-600 transition';
+                }
+            });
+            renderSellerDashboard();
+        }
+
+        function clearSellerOrderSearch() {
+            const input = document.getElementById('seller-order-search');
+            if (input) input.value = '';
+            renderSellerDashboard();
+        }
+
+        function getSalesRecapSummary() {
+            ensureRecapSelectorsInitialized();
+            const selectedMonth = Number(document.getElementById('recap-filter-month')?.value ?? new Date().getMonth());
+            const selectedYear = Number(document.getElementById('recap-filter-year')?.value ?? new Date().getFullYear());
+
+            let periodLabel = 'Semua Waktu';
+            if (recapPeriodMode === 'month') {
+                periodLabel = `${ID_MONTH_NAMES[selectedMonth]} ${selectedYear}`;
+            } else if (recapPeriodMode === 'year') {
+                periodLabel = `Tahun ${selectedYear}`;
+            }
+
+            const scopedOrders = state.orders.filter(o => {
+                if (recapPeriodMode === 'all') return true;
+                const d = parseOrderDate(o);
+                if (recapPeriodMode === 'year') return d.getFullYear() === selectedYear;
+                return d.getFullYear() === selectedYear && d.getMonth() === selectedMonth;
+            });
+
+            const paidOrders = scopedOrders.filter(o => o.paymentStatus === 'LUNAS' || o.status !== 'Menunggu Pembayaran');
+            const unpaidOrders = scopedOrders.filter(o => o.paymentStatus !== 'LUNAS' && o.status === 'Menunggu Pembayaran');
+            const totalRevenue = paidOrders.reduce((s, o) => s + (o.total || 0), 0);
+
+            // Monthly breakdown for the selected year
+            const monthlyStats = Array.from({ length: 12 }, (_, idx) => ({
+                monthIndex: idx,
+                monthName: ID_MONTH_NAMES[idx],
+                ordersCount: 0,
+                unitsSold: 0,
+                revenue: 0
+            }));
+
+            state.orders.forEach(o => {
+                const d = parseOrderDate(o);
+                if (d.getFullYear() === selectedYear && (o.paymentStatus === 'LUNAS' || o.status !== 'Menunggu Pembayaran')) {
+                    const mIdx = d.getMonth();
+                    monthlyStats[mIdx].ordersCount += 1;
+                    monthlyStats[mIdx].revenue += Number(o.total || 0);
+                    (o.items || []).forEach(it => {
+                        monthlyStats[mIdx].unitsSold += Number(it.qty || 1);
+                    });
+                }
+            });
+
+            const productMap = {};
+            let totalUnitsSold = 0;
+
+            paidOrders.forEach(o => {
+                (o.items || []).forEach(it => {
+                    const key = it.name || it.productId || 'Produk';
+                    if (!productMap[key]) {
+                        productMap[key] = { name: key, qty: 0, revenue: 0 };
+                    }
+                    const qty = Number(it.qty || 1);
+                    const sub = Number(it.price || 0) * qty;
+                    productMap[key].qty += qty;
+                    productMap[key].revenue += sub;
+                    totalUnitsSold += qty;
+                });
+            });
+
+            const breakdown = Object.values(productMap).sort((a, b) => b.revenue - a.revenue);
+            return {
+                periodLabel,
+                selectedMonth,
+                selectedYear,
+                totalOrders: scopedOrders.length,
+                paidOrdersCount: paidOrders.length,
+                unpaidOrdersCount: unpaidOrders.length,
+                totalRevenue,
+                totalUnitsSold,
+                monthlyStats,
+                breakdown
+            };
+        }
+
+        function copySalesRecapReport() {
+            const recap = getSalesRecapSummary();
+            const lines = [
+                `REKAPAN PENJUALAN MATIC STUFF`,
+                `Periode: ${recap.periodLabel}`,
+                `Dicetak: ${new Date().toLocaleDateString('id-ID')}`,
+                `----------------------------------`,
+                `Total Transaksi: ${recap.totalOrders} Order`,
+                `Transaksi Lunas/Diproses: ${recap.paidOrdersCount} Order`,
+                `Belum Dibayar: ${recap.unpaidOrdersCount} Order`,
+                `Total Part Terjual: ${recap.totalUnitsSold} Pcs`,
+                `Total Omzet Periode: ${formatRupiah(recap.totalRevenue)}`,
+                `----------------------------------`
+            ];
+
+            if (recapPeriodMode === 'year') {
+                lines.push(`Rekap Bulanan Tahun ${recap.selectedYear}:`);
+                recap.monthlyStats.forEach(m => {
+                    lines.push(`- ${m.monthName}: ${m.ordersCount} order (${m.unitsSold} pcs) = ${formatRupiah(m.revenue)}`);
+                });
+                lines.push(`----------------------------------`);
+            }
+
+            lines.push(`Rincian Produk Terjual:`);
+            if (recap.breakdown.length) {
+                recap.breakdown.forEach((b, i) => {
+                    lines.push(`${i + 1}. ${b.name} (${b.qty} pcs) = ${formatRupiah(b.revenue)}`);
+                });
+            } else {
+                lines.push(`(Belum ada penjualan tercatat pada periode ini)`);
+            }
+
+            const ta = document.createElement('textarea');
+            ta.value = lines.join('\n');
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+            showToast(`Rekapan ${recap.periodLabel} berhasil disalin!`, 'success');
+        }
+
+        async function deleteSellerOrder(orderId) {
+            const target = state.orders.find(o => o.id === orderId);
+            if (!target) return;
+            state.orders = state.orders.filter(o => o.id !== orderId);
+            localStorage.setItem('matic_orders_v1', JSON.stringify(state.orders));
+            if (supabaseClient) {
+                await supabaseClient.from('matic_orders').delete().eq('id', orderId);
+            }
+            renderSellerDashboard();
+            showToast(`Pesanan ${orderId} berhasil dihapus.`, 'dark');
+        }
+
         function renderSellerDashboard() {
             ensureValidCatalog();
-            const paidOrders = state.orders.filter(o => o.paymentStatus === 'LUNAS' || o.status !== 'Menunggu Pembayaran');
-            const totalRev = paidOrders.reduce((s, o) => s + (o.total || 0), 0);
+            const allPaidRevenue = state.orders
+                .filter(o => o.paymentStatus === 'LUNAS' || o.status !== 'Menunggu Pembayaran')
+                .reduce((s, o) => s + (o.total || 0), 0);
+            const recap = getSalesRecapSummary();
             const pendingCount = state.orders.filter(o => o.status === 'Dikemas Penjual').length;
             const totalStock = productsCatalog.reduce((s, p) => s + (p.stock || 0), 0);
 
-            document.getElementById('seller-stat-revenue').textContent = formatRupiah(totalRev);
+            document.getElementById('seller-stat-revenue').textContent = formatRupiah(allPaidRevenue);
             document.getElementById('seller-stat-orders').textContent = pendingCount;
             document.getElementById('seller-stat-stock').textContent = totalStock + ' pcs';
+
+            // Update Sales Recap Section
+            document.getElementById('recap-period-label').textContent = recap.periodLabel;
+            document.getElementById('recap-period-revenue').textContent = `Omzet Periode: ${formatRupiah(recap.totalRevenue)}`;
+            document.getElementById('recap-total-tx').textContent = `${recap.totalOrders} Order`;
+            document.getElementById('recap-paid-tx').textContent = `${recap.paidOrdersCount} Order`;
+            document.getElementById('recap-items-sold').textContent = `${recap.totalUnitsSold} Pcs`;
+            document.getElementById('recap-unpaid-tx').textContent = `${recap.unpaidOrdersCount} Order`;
+
+            // Yearly 12-month grid
+            const yearlyBox = document.getElementById('seller-yearly-breakdown-box');
+            const yearlyGrid = document.getElementById('seller-yearly-months-grid');
+            if (yearlyBox && yearlyGrid) {
+                if (recapPeriodMode === 'year') {
+                    yearlyBox.classList.remove('hidden');
+                    yearlyGrid.innerHTML = recap.monthlyStats.map(m => `
+                        <button type="button" onclick="document.getElementById('recap-filter-month').value='${m.monthIndex}'; setRecapPeriodMode('month');"
+                                class="p-2.5 rounded-2xl border ${m.revenue > 0 ? 'border-blue-200 bg-blue-50/40' : 'border-slate-200/70 bg-slate-50/60'} text-left hover:border-[#2F5BFF] transition">
+                            <div class="flex items-center justify-between text-[11px]">
+                                <span class="font-extrabold text-[#0B0F14]">${m.monthName}</span>
+                                <span class="text-[10px] font-bold text-slate-500">${m.ordersCount} ord</span>
+                            </div>
+                            <div class="font-black text-xs ${m.revenue > 0 ? 'text-[#2F5BFF]' : 'text-slate-400'} mt-1">${formatRupiah(m.revenue)}</div>
+                            <div class="text-[10px] text-slate-500">${m.unitsSold} pcs terjual</div>
+                        </button>
+                    `).join('');
+                } else {
+                    yearlyBox.classList.add('hidden');
+                }
+            }
+
+            const recapListEl = document.getElementById('seller-sales-recap-list');
+            if (recapListEl) {
+                recapListEl.innerHTML = !recap.breakdown.length
+                    ? `<div class="p-3.5 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-[11px] text-slate-400">Belum ada penjualan lunas/diproses pada periode <b>${recap.periodLabel}</b>.</div>`
+                    : recap.breakdown.map((item, idx) => `
+                        <div class="p-3 rounded-2xl bg-slate-50/80 border border-slate-200/70 flex items-center justify-between gap-3 text-xs">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-6 h-6 rounded-full bg-[#0B0F14] text-[#D4F53C] font-black text-[10px] flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                                <span class="font-extrabold text-[#0B0F14] truncate">${item.name}</span>
+                            </div>
+                            <div class="flex items-center gap-3 flex-shrink-0">
+                                <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#2F5BFF] font-extrabold text-[11px]">${item.qty} pcs</span>
+                                <span class="font-black text-[#0B0F14]">${formatRupiah(item.revenue)}</span>
+                            </div>
+                        </div>
+                    `).join('');
+            }
+
+            // Filter Orders by Invoice Code / Customer Name / Phone / Product Name + Status
+            const searchInput = document.getElementById('seller-order-search');
+            const clearBtn = document.getElementById('seller-order-search-clear');
+            const statusFilter = document.getElementById('seller-order-status-filter')?.value || 'ALL';
+            const orderQuery = (searchInput?.value || '').trim().toUpperCase();
+            if (clearBtn) clearBtn.classList.toggle('hidden', !orderQuery);
+
+            const filteredOrders = state.orders.filter(o => {
+                const matchStatus = statusFilter === 'ALL' || o.status === statusFilter;
+                const itemsText = (o.items || []).map(it => `${it.name} ${it.variant} ${it.motor}`).join(' ').toUpperCase();
+                const matchQuery = !orderQuery ||
+                    (o.id || '').toUpperCase().includes(orderQuery) ||
+                    (o.customerName || '').toUpperCase().includes(orderQuery) ||
+                    (o.customerPhone || '').toUpperCase().includes(orderQuery) ||
+                    itemsText.includes(orderQuery);
+                return matchStatus && matchQuery;
+            });
+
             const ordersBadge = document.getElementById('seller-orders-badge');
-            if (ordersBadge) ordersBadge.textContent = `${state.orders.length} Pesanan`;
+            if (ordersBadge) {
+                ordersBadge.textContent = (orderQuery || statusFilter !== 'ALL')
+                    ? `${filteredOrders.length} dari ${state.orders.length} Pesanan`
+                    : `${state.orders.length} Pesanan`;
+            }
 
             const ordersEl = document.getElementById('seller-orders-list');
-            ordersEl.innerHTML = !state.orders.length
+            ordersEl.innerHTML = !filteredOrders.length
                 ? `<div class="rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 py-8 px-4 text-center space-y-1.5">
                         <div class="w-10 h-10 mx-auto rounded-full bg-slate-100 text-slate-400 flex items-center justify-center text-sm"><i class="fa-solid fa-box-open"></i></div>
-                        <div class="text-xs font-extrabold text-slate-600">Belum ada pesanan masuk</div>
-                        <div class="text-[11px] text-slate-400">Pesanan baru dari pembeli akan tampil rapi di sini.</div>
+                        <div class="text-xs font-extrabold text-slate-600">${orderQuery ? 'Kode pesanan "' + orderQuery + '" tidak ditemukan' : 'Belum ada pesanan masuk'}</div>
+                        <div class="text-[11px] text-slate-400">${orderQuery ? 'Coba periksa kembali nomor invoice atau nama pembeli.' : 'Pesanan baru dari pembeli akan tampil rapi di sini.'}</div>
                    </div>`
-                : state.orders.map(o => {
+                : filteredOrders.map(o => {
                     const isPaid = o.paymentStatus === 'LUNAS';
                     const isDelivered = o.status === 'Paket Tiba';
                     const isShipping = o.status === 'Dalam Pengiriman';
@@ -2788,6 +3171,10 @@
                                     <span class="px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-extrabold text-[11px] border border-emerald-200">
                                         <i class="fa-solid fa-check-double mr-1"></i> Selesai
                                     </span>` : ''}
+                                <button type="button" onclick="deleteSellerOrder('${o.id}')" title="Hapus Pesanan / Data Dummy"
+                                        class="px-3 py-2 rounded-full bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white font-extrabold text-[11px] transition flex items-center gap-1">
+                                    <i class="fa-solid fa-trash"></i> <span>Hapus</span>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -3103,12 +3490,127 @@
             if (!list) return;
             list.innerHTML = state.chatMessages.map(m => `
                 <div class="flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}">
-                    <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs ${m.sender === 'user' ? 'bg-[#2F5BFF] text-white font-semibold' : 'bg-white border border-slate-200 text-slate-700'}">
+                    <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed whitespace-pre-line ${m.sender === 'user' ? 'bg-[#2F5BFF] text-white font-semibold' : 'bg-white border border-slate-200 text-slate-700 shadow-2xs'}">
                         ${m.text}
                     </div>
                 </div>
             `).join('');
             list.scrollTop = list.scrollHeight;
+        }
+
+        function sendQuickChatPrompt(promptText) {
+            const input = document.getElementById('chat-widget-input');
+            if (!input) return;
+            input.value = promptText;
+            sendChatMessage(new Event('submit'));
+        }
+
+        function buildLocalFallbackReply(userText) {
+            const q = userText.toLowerCase();
+            const invoiceMatch = userText.toUpperCase().match(/ZGL-\d+/);
+            if (invoiceMatch) {
+                const foundOrder = state.orders.find(o => o.id === invoiceMatch[0]);
+                if (foundOrder) {
+                    return `Status pesanan ${foundOrder.id}: *${foundOrder.status}* (${foundOrder.paymentStatus}) via ${foundOrder.courier}.`;
+                }
+                return `Kode pesanan ${invoiceMatch[0]} belum ditemukan di riwayat perangkat ini. Pastikan nomor invoice sudah benar ya bro!`;
+            }
+            if (q.includes('model l') || q.includes('corong') || q.includes('beda')) {
+                return 'Perbedaan model:\n• Model U: PnP Aerox, NMAX, Vario LED, Beat FI.\n• Model L: Bisa diarahkan ke dalam bagasi ala downdraft, anti goyang.\n• Model Corong: Posisi menghadap atas (wajib coak bagasi) khusus TB standar.';
+            }
+            if (q.includes('tb') || q.includes('30') || q.includes('32') || q.includes('bonus')) {
+                return 'Semua velocity berbahan Stainless 304, bisa request TB Standar maupun Bore Up 30/32mm. Setiap pembelian FREE Selang Hawa & Stiker MATIC STUFF!';
+            }
+            if (q.includes('voucher') || q.includes('diskon') || q.includes('ongkir')) {
+                return 'Pengiriman dari Paseh, Kota Tasikmalaya. Gunakan kode voucher MATIC10 di halaman keranjang untuk potongan Rp 10.000!';
+            }
+            return 'Siap bro! Untuk Aerox, NMAX, Vario 125/150 LED, dan Beat FI/eSP langsung PnP Velocity Model U atau Model L. Mau tanya ukuran TB atau stok part yang mana?';
+        }
+
+        async function fetchGeminiStoreReply(userText) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const catalogContext = productsCatalog.map(p => {
+                const vars = (p.variants || []).map(v => `${v.name} (${formatRupiah(v.price)})`).join(', ');
+                return `- ${p.name} | Stok: ${p.stock} pcs | Cocok Motor: ${(p.motors || []).join(', ')} | Varian: ${vars}`;
+            }).join('\n');
+
+            const ordersContext = state.orders.length
+                ? state.orders.slice(0, 5).map(o => `- Invoice ${o.id}: Status=${o.status}, Pembayaran=${o.paymentStatus}, Kurir=${o.courier}, Total=${formatRupiah(o.total)}`).join('\n')
+                : 'Belum ada pesanan aktif di sesi ini.';
+
+            const systemPrompt = `Kamu adalah Asisten AI & Admin Resmi toko "MATIC STUFF Official Store" yang berlokasi di Paseh, Kota Tasikmalaya.
+Jawablah pertanyaan pembeli dengan ramah, singkat, jelas, informatif, dan santai ala anak motor matic Indonesia (panggil "bro" atau "kak").
+
+Informasi Toko & Produk Saat Ini:
+${catalogContext}
+
+Aturan & Keunggulan Toko:
+- Material pipa Stainless 304 tebal, tersedia las cacing (pie cut) maupun polos.
+- Gratis Selang Hawa & Stiker MATIC STUFF di setiap pembelian velocity jamur.
+- Bisa request ukuran Throttle Body (TB) Standar hingga 30/32mm untuk spek bore up.
+- Kode voucher aktif: MATIC10 (diskon Rp 10.000).
+- Wajib video unboxing tanpa jeda untuk klaim garansi.
+- Metode bayar: QRIS, Virtual Account (BCA/BRI/Mandiri), E-Wallet, dan COD.
+
+Data Pesanan Pengguna Saat Ini (jika menanyakan status/resi):
+${ordersContext}`;
+
+            const recentHistory = state.chatMessages.slice(-6).map(m => ({
+                role: m.sender === 'user' ? 'user' : 'model',
+                parts: [{ text: m.text }]
+            }));
+
+            const payload = {
+                contents: recentHistory,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                }
+            };
+
+            const delays = [1000, 2000, 4000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('API status ' + response.status);
+                    const result = await response.json();
+                    const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (replyText) return replyText.trim();
+                    throw new Error('Empty AI response');
+                } catch (err) {
+                    if (attempt < delays.length) {
+                        await new Promise(res => setTimeout(res, delays[attempt]));
+                    } else {
+                        return buildLocalFallbackReply(userText);
+                    }
+                }
+            }
+            return buildLocalFallbackReply(userText);
+        }
+
+        async function sendChatMessage(event) {
+            if (event) event.preventDefault();
+            const input = document.getElementById('chat-widget-input');
+            const sendBtn = document.getElementById('chat-send-btn');
+            const text = input?.value.trim();
+            if (!text) return;
+
+            state.chatMessages.push({ sender: 'user', text });
+            input.value = '';
+            if (sendBtn) sendBtn.disabled = true;
+
+            const typingIndex = state.chatMessages.push({ sender: 'admin', text: 'Admin AI sedang mengetik...' }) - 1;
+            renderChatMessages();
+
+            const reply = await fetchGeminiStoreReply(text);
+            state.chatMessages[typingIndex] = { sender: 'admin', text: reply };
+            if (sendBtn) sendBtn.disabled = false;
+            renderChatMessages();
         }
 
         function sendChatMessage(event) {
